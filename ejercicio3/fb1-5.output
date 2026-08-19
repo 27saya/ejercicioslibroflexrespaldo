@@ -1,0 +1,283 @@
+Grammar
+
+    0 $accept: calclist $end
+
+    1 calclist: ε
+    2         | calclist exp EOL
+    3         | calclist EOL
+
+    4 exp: factor
+    5    | exp ADD factor
+    6    | exp SUB factor
+    7    | exp AND factor
+    8    | exp OP_OR factor
+
+    9 factor: term
+   10       | factor MUL term
+   11       | factor DIV term
+
+   12 term: NUMBER
+   13     | ABS term
+
+
+Terminals, with rules where they appear
+
+    $end (0) 0
+    error (256)
+    NUMBER (258) 12
+    ADD (259) 5
+    SUB (260) 6
+    MUL (261) 10
+    DIV (262) 11
+    ABS (263) 13
+    AND (264) 7
+    OP_OR (265) 8
+    EOL (266) 2 3
+
+
+Nonterminals, with rules where they appear
+
+    $accept (12)
+        on left: 0
+    calclist (13)
+        on left: 1 2 3
+        on right: 0 2 3
+    exp (14)
+        on left: 4 5 6 7 8
+        on right: 2 5 6 7 8
+    factor (15)
+        on left: 9 10 11
+        on right: 4 5 6 7 8 10 11
+    term (16)
+        on left: 12 13
+        on right: 9 10 11 13
+
+
+State 0
+
+    0 $accept: • calclist $end
+
+    $default  reduce using rule 1 (calclist)
+
+    calclist  go to state 1
+
+
+State 1
+
+    0 $accept: calclist • $end
+    2 calclist: calclist • exp EOL
+    3         | calclist • EOL
+
+    $end    shift, and go to state 2
+    NUMBER  shift, and go to state 3
+    ABS     shift, and go to state 4
+    EOL     shift, and go to state 5
+
+    exp     go to state 6
+    factor  go to state 7
+    term    go to state 8
+
+
+State 2
+
+    0 $accept: calclist $end •
+
+    $default  accept
+
+
+State 3
+
+   12 term: NUMBER •
+
+    $default  reduce using rule 12 (term)
+
+
+State 4
+
+   13 term: ABS • term
+
+    NUMBER  shift, and go to state 3
+    ABS     shift, and go to state 4
+
+    term  go to state 9
+
+
+State 5
+
+    3 calclist: calclist EOL •
+
+    $default  reduce using rule 3 (calclist)
+
+
+State 6
+
+    2 calclist: calclist exp • EOL
+    5 exp: exp • ADD factor
+    6    | exp • SUB factor
+    7    | exp • AND factor
+    8    | exp • OP_OR factor
+
+    ADD    shift, and go to state 10
+    SUB    shift, and go to state 11
+    AND    shift, and go to state 12
+    OP_OR  shift, and go to state 13
+    EOL    shift, and go to state 14
+
+
+State 7
+
+    4 exp: factor •
+   10 factor: factor • MUL term
+   11       | factor • DIV term
+
+    MUL  shift, and go to state 15
+    DIV  shift, and go to state 16
+
+    $default  reduce using rule 4 (exp)
+
+
+State 8
+
+    9 factor: term •
+
+    $default  reduce using rule 9 (factor)
+
+
+State 9
+
+   13 term: ABS term •
+
+    $default  reduce using rule 13 (term)
+
+
+State 10
+
+    5 exp: exp ADD • factor
+
+    NUMBER  shift, and go to state 3
+    ABS     shift, and go to state 4
+
+    factor  go to state 17
+    term    go to state 8
+
+
+State 11
+
+    6 exp: exp SUB • factor
+
+    NUMBER  shift, and go to state 3
+    ABS     shift, and go to state 4
+
+    factor  go to state 18
+    term    go to state 8
+
+
+State 12
+
+    7 exp: exp AND • factor
+
+    NUMBER  shift, and go to state 3
+    ABS     shift, and go to state 4
+
+    factor  go to state 19
+    term    go to state 8
+
+
+State 13
+
+    8 exp: exp OP_OR • factor
+
+    NUMBER  shift, and go to state 3
+    ABS     shift, and go to state 4
+
+    factor  go to state 20
+    term    go to state 8
+
+
+State 14
+
+    2 calclist: calclist exp EOL •
+
+    $default  reduce using rule 2 (calclist)
+
+
+State 15
+
+   10 factor: factor MUL • term
+
+    NUMBER  shift, and go to state 3
+    ABS     shift, and go to state 4
+
+    term  go to state 21
+
+
+State 16
+
+   11 factor: factor DIV • term
+
+    NUMBER  shift, and go to state 3
+    ABS     shift, and go to state 4
+
+    term  go to state 22
+
+
+State 17
+
+    5 exp: exp ADD factor •
+   10 factor: factor • MUL term
+   11       | factor • DIV term
+
+    MUL  shift, and go to state 15
+    DIV  shift, and go to state 16
+
+    $default  reduce using rule 5 (exp)
+
+
+State 18
+
+    6 exp: exp SUB factor •
+   10 factor: factor • MUL term
+   11       | factor • DIV term
+
+    MUL  shift, and go to state 15
+    DIV  shift, and go to state 16
+
+    $default  reduce using rule 6 (exp)
+
+
+State 19
+
+    7 exp: exp AND factor •
+   10 factor: factor • MUL term
+   11       | factor • DIV term
+
+    MUL  shift, and go to state 15
+    DIV  shift, and go to state 16
+
+    $default  reduce using rule 7 (exp)
+
+
+State 20
+
+    8 exp: exp OP_OR factor •
+   10 factor: factor • MUL term
+   11       | factor • DIV term
+
+    MUL  shift, and go to state 15
+    DIV  shift, and go to state 16
+
+    $default  reduce using rule 8 (exp)
+
+
+State 21
+
+   10 factor: factor MUL term •
+
+    $default  reduce using rule 10 (factor)
+
+
+State 22
+
+   11 factor: factor DIV term •
+
+    $default  reduce using rule 11 (factor)
