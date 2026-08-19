@@ -4,9 +4,9 @@ Este repositorio contiene las respuestas, análisis detallados y código fuente 
 
 ---
 
-## 📚 Respuestas y Análisis de los Ejercicios
+## Respuestas y Análisis de los Ejercicios
 
-### 🔹 Ejercicio 1: Líneas con solo comentarios en la calculadora
+### Ejercicio 1: Líneas con solo comentarios en la calculadora
 * **Pregunta:** *¿Aceptará la calculadora una línea que contenga únicamente un comentario? ¿Por qué no? ¿Sería más fácil solucionarlo en el scanner (Flex) o en el parser (Bison)?*
 * **Respuesta y Explicación:**
   * **¿Lo acepta?:** No, la calculadora básica del libro produce un error sintáctico (`syntax error`).
@@ -15,7 +15,7 @@ Este repositorio contiene las respuestas, análisis detallados y código fuente 
 
 ---
 
-### 🔹 Ejercicio 2: Calculadora Hexadecimal y Decimal
+### Ejercicio 2: Calculadora Hexadecimal y Decimal
 * **Pregunta:** *Modificar la calculadora para que acepte tanto números hexadecimales como decimales, usando `strtol` en el scanner y ajustando la salida para mostrar el resultado en ambos formatos.*
 * **Respuesta y Explicación:**
   * **En el Scanner (Flex):** Se añade el patrón `0x[a-fA-F0-9]+` para capturar números en base 16 (hexadecimal) y `[0-9]+` para decimales. Usando `strtol(yytext, NULL, 16)` y `strtol(yytext, NULL, 10)`, el texto leído se transforma en un número entero que se almacena en `yylval` y se retorna como token `NUMBER`.
@@ -26,7 +26,7 @@ Este repositorio contiene las respuestas, análisis detallados y código fuente 
 
 ---
 
-### 🔹 Ejercicio 3: Operadores a nivel de bits (AND y OR) y Ambigüedad
+### Ejercicio 3: Operadores a nivel de bits (AND y OR) y Ambigüedad
 * **Pregunta:** *Agregar operadores de bits como AND y OR a la calculadora. ¿Qué sucede si se intenta usar la barra vertical `|` tanto para el valor absoluto unario como para el operador binario OR (`exp ABS factor`)?*
 * **Respuesta y Explicación:**
   * **El conflicto en Bison:** Si se utiliza el mismo token (`|`) para dos propósitos distintos (operador unario que abre un valor absoluto y operador binario que une dos números), se genera un conflicto de tipo **Shift/Reduce**.
@@ -35,7 +35,7 @@ Este repositorio contiene las respuestas, análisis detallados y código fuente 
 
 ---
 
-### 🔹 Ejercicio 4: Comparación entre Scanner Manual en C y Flex (Ejemplo 1-4)
+### Ejercicio 4: Comparación entre Scanner Manual en C y Flex (Ejemplo 1-4)
 * **Pregunta:** *¿El escáner escrito a mano reconoce exactamente los mismos tokens que la versión hecha con Flex en el Ejemplo 1-4?*
 * **Respuesta y Explicación:**
   * **No reconocen exactamente lo mismo.** Existen diferencias puntuales:
@@ -46,7 +46,7 @@ Este repositorio contiene las respuestas, análisis detallados y código fuente 
 
 ---
 
-### 🔹 Ejercicio 5: Lenguajes donde Flex no es la mejor opción
+### Ejercicio 5: Lenguajes donde Flex no es la mejor opción
 * **Pregunta:** *¿En qué tipos de lenguajes de programación Flex NO sería una herramienta adecuada para escribir el analizador léxico?*
 * **Respuesta y Explicación:**
   * **Lenguajes basados en indentación (Python, Nim, YAML):** La estructura del código depende del nivel de sangría (espacios al inicio). Se requiere emitir tokens especiales como `INDENT` y `DEDENT` controlando una pila de niveles, algo que los autómatas de expresiones regulares simples de Flex no resuelven por sí solos de forma natural.
@@ -56,7 +56,7 @@ Este repositorio contiene las respuestas, análisis detallados y código fuente 
 
 ---
 
-### 🔹 Ejercicio 6: Comparativa de Rendimiento y Dificultad (C Puro vs Flex)
+### Ejercicio 6: Comparativa de Rendimiento y Dificultad (C Puro vs Flex)
 * **Pregunta:** *Reescribir el contador de palabras en C puro. Ejecutar archivos grandes en ambas versiones. ¿Es la versión en C notablemente más rápida? ¿Qué tan difícil fue de depurar?*
 * **Resultados de la prueba (con archivo de texto de 22 MB y 500,000 líneas):**
   * **Versión en Flex:** ~0.46 segundos.
@@ -67,7 +67,7 @@ Este repositorio contiene las respuestas, análisis detallados y código fuente 
 
 ---
 
-## 🚀 Guía de Ejecución Paso a Paso en Ubuntu WSL
+## Guía de Ejecución Paso a Paso en Ubuntu WSL
 
 Para compilar y probar los ejercicios en tu terminal de Ubuntu WSL:
 
@@ -170,31 +170,4 @@ gcc lex.yy.c -o flex_scanner
 cd ~/Downloads/projectsssss/ejercicioslibroflex/ejercicio6
 chmod +x benchmark.sh
 ./benchmark.sh
-```
-
----
-
-## 📁 Estructura del Repositorio
-
-```text
-ejercicioslibroflex/
-├── README.md               <-- Documento principal con respuestas y guía
-├── .gitignore
-├── ejercicio1/
-│   ├── fb1-5.l
-│   └── fb1-5.y
-├── ejercicio2/
-│   ├── fb1-5.l
-│   └── fb1-5.y
-├── ejercicio3/
-│   ├── fb1-5.l
-│   └── fb1-5.y
-├── ejercicio4/
-│   ├── fb1-4.l
-│   └── handwritten.c
-├── ejercicio6/
-│   ├── benchmark.sh
-│   ├── wc_c.c
-│   └── wc_flex.l
-└── flex__bison.pdf
 ```
