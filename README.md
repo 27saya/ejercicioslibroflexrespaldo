@@ -1,9 +1,5 @@
 # Solución a los Ejercicios de Flex y Bison (Capítulo 1 - Página 37)
 
-Este repositorio contiene las respuestas, análisis detallados y código fuente correspondiente a los 6 ejercicios propuestos al final del Capítulo 1 (página 37) del libro *"flex & bison"* de John Levine.
-
----
-
 ## Respuestas y Análisis de los Ejercicios
 
 ### Ejercicio 1: Líneas con solo comentarios en la calculadora
